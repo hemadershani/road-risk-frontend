@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Upload from "./pages/Upload";
 import Result from "./pages/Result";
 import Complaint from "./pages/Complaint";
+import DriverMonitoring from "./pages/DriverMonitoring";
 
 function App() {
   return (
@@ -18,6 +19,11 @@ function App() {
             <Link to="/upload" style={styles.link}>Upload</Link>
             <Link to="/result" style={styles.link}>Results</Link>
             <Link to="/complaint" style={styles.link}>Complaint</Link>
+
+            {/* ✅ FIXED: moved inside navbar */}
+            <Link to="/driver-monitoring" style={styles.link}>
+              Driver Monitoring
+            </Link>
           </div>
         </nav>
 
@@ -28,6 +34,7 @@ function App() {
             <Route path="/upload" element={<Upload />} />
             <Route path="/result" element={<Result />} />
             <Route path="/complaint" element={<Complaint />} />
+            <Route path="/driver-monitoring" element={<DriverMonitoring />} />
           </Routes>
         </div>
 
@@ -43,8 +50,8 @@ function App() {
 
 export default App;
 
+/* ---------- STYLES ---------- */
 
-/// 🔥 STYLES (makes it look like a real app)
 const styles = {
   navbar: {
     display: "flex",

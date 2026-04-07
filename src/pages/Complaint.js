@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import bgImage from "../assets/road2.jpg";
 
 function Complaint() {
   const [location, setLocation] = useState("");
   const [desc, setDesc] = useState("");
+  const [phone, setPhone] = useState("");
 
-  // ✅ ADD THIS FUNCTION
+  // ✅ Submit function (unchanged)
   const handleSubmit = () => {
     if (!location || !desc) {
       alert("Please fill all fields");
@@ -14,10 +15,28 @@ function Complaint() {
 
     alert("Complaint submitted successfully");
 
-    // clear inputs
     setLocation("");
     setDesc("");
   };
+
+  // ✅ Auto-detect municipal number
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+
+        // simple mapping (demo purpose)
+        if (lat > 12 && lat < 13) {
+          setPhone("04425619206"); // Chennai Corporation
+        } else {
+          setPhone("1800123456"); // default number
+        }
+      },
+      () => {
+        setPhone("1800123456");
+      }
+    );
+  }, []);
 
   return (
     <div style={styles.container}>
@@ -49,10 +68,15 @@ function Complaint() {
             style={styles.textarea}
           />
 
-          {/* ✅ FIXED BUTTON */}
+          {/* SUBMIT BUTTON */}
           <button style={styles.button} onClick={handleSubmit}>
             Submit Complaint
           </button>
+
+          {/* ✅ CALL BUTTON */}
+          <a href={`tel:${phone}`} style={styles.callButton}>
+            📞 Call Municipal Corporation
+          </a>
 
         </div>
 
@@ -129,5 +153,15 @@ const styles = {
     border: "none",
     borderRadius: "6px",
     cursor: "pointer"
+  },
+
+  callButton: {
+    display: "block",
+    marginTop: "10px",
+    padding: "10px",
+    background: "#22c55e",
+    color: "white",
+    textDecoration: "none",
+    borderRadius: "6px"
   }
 };
